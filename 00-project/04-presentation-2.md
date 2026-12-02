@@ -56,7 +56,7 @@ flowchart LR
 ```
 
 1. Upload → validate → compare original and working preview.
-2. Assign cut/engrave operations; configure tolerance and cleanup.
+2. Assign cut operations; configure tolerance and cleanup.
 3. Apply manufacturing options; inspect warnings and statistics.
 4. Download SVG; sign in to save or reopen a project.
 
@@ -79,11 +79,6 @@ flowchart LR
 
 ## System architecture
 
-```mermaid
-flowchart LR
-    B["Browser UI"] --> S["SvelteKit server"] --> D[("PostgreSQL")]
-    E["Electrobun + Bun"] -.-> B
-```
 
 - Browser: SvelteKit UI → SVG validation → Paper.js + TypeScript geometry.
 - Canvas overlap candidates → geometric verification → SVG preview/export.
@@ -170,7 +165,7 @@ flowchart LR
 - Native SVG: side-by-side previews, zoom and pan.
 - Configurable operation colors: black cut, red engrave by default.
 - Paper.js: final path length per operation in mm.
-- Estimated time = cut length / cut speed + engrave length / engrave speed.
+- Estimated time = cut length / cut speed.
 - XMLSerializer: export controlled SVG geometry.
 
 ---
@@ -245,4 +240,4 @@ flowchart LR
 |---|---|
 | **Security** | Sanitize SVGs, enforce ownership and protect secrets. |
 
-**Next:** prototype overlap detection, kerf library and Electrobun integration.
+**Next:** Set up the SvelteKit + TypeScript project, Git repository and test tooling.
