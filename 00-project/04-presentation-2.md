@@ -127,14 +127,12 @@ flowchart LR
 ## Nesting and common-line cutting
 
 ```text
-+--------------------------- Sheet (width x height) ---------------------------+
-|  +------------------+--------------+     +-----------+                       |
-|  |     Part A       |    Part B    |     |  Part D   |                       |
-|  |                  ‖              |     +-----------+                       |
-|  +------------------+--------------+                                         |
-|  |            Part C               |   ‖ = shared edge, cut once             |
-|  +---------------------------------+   spacing and rotation configurable     |
-+------------------------------------------------------------------------------+
++-----+-----+   +----+
+|  A  *  B  |   | D  |
++-----+-----+   +----+
+|     C     |
++-----------+
+* = shared edge, cut once
 ```
 
 - Paper.js bounds + TypeScript rectangle-packing heuristic.
@@ -147,15 +145,11 @@ flowchart LR
 ## Kerf compensation and microjoints
 
 ```text
-   Outer contour: offset OUTWARD by kerf/2
-   .  .  .  .  .  .  .  .  .  .  .  .  .
-   .   +---------------------------+   .
-   .   |        (part)             |   .
-   .   |       .  .  .             |   .
-   .   |      . hole .   <- offset INWARD by kerf/2
-   .   |       .  .  .             |   .
-   .   +----------   ------------- +   .      gap = microjoint (tab)
-   .  .  .  .  .  .  .  .  .  .  .  .  .
+. . . . . . . . . .  outward
+. +-------------+ .  offset
+. |    (  )     | .  hole: inward
+. +---  --------+ .  gap = tab
+. . . . . . . . . .
 ```
 
 | Feature | Rule |
