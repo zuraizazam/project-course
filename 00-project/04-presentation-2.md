@@ -1,74 +1,83 @@
 ---
 project_outline: "[[00-project/01-project-outline]]"
+title: "SVG Optimizer for Laser Cutting"
+text-scale: 92%
+h1-scale: 88%
+h2-scale: 90%
+table-scale: 80%
 ---
 
-<!-- 5xl -->
+<!-- @slide Project title -->
 # SVG Optimizer Software for Laser Cutting
 
-**Author:** Azam Zuraiz  
-**Neptun:** CNWOG5  
-**Supervisor:** Gergely LABORCI  
-**Project ID:** 2026-LG-04
+Author: Azam Zuraiz  
+Neptun: CNWOG5  
+Supervisor: Gergely LABORCI  
+Project ID: 2026-LG-04
 
 ---
 
-## Specification summary
+<!-- @slide Specification summary -->
+# Specification summary
 
-### Problem and objective
+## Problem and objective
 
 ```mermaid
 flowchart LR
     A["Raw SVG"] --> B["Optimizer"] --> C["Optimized SVG"]
 ```
 
-- **Problem:** SVG drawings may contain gaps, duplicate cuts and fragmented paths.
-- **Objective:** prepare manufacturing-ready vector geometry **without rebuilding a vector editor**.
-- **Output:** optimized SVG, preview, operation lengths and estimated time.
+- SVG drawings may contain **gaps, duplicate cuts and fragmented paths**.
+- Prepare manufacturing-ready vector geometry **without rebuilding a vector editor**.
+- Output: optimized SVG, preview, operation lengths and estimated time.
 
 ---
 
-## Complete required scope
+<!-- @slide Complete required scope -->
+# Complete required scope
 
-| Core | Manufacturing | Output | Accounts |
-| --- | --- | --- | --- |
-| Upload | Operation colors | Preview | Registration |
-| Validate | Nesting | Lengths | Login |
-| Close gaps | Common-line cutting | Time estimate | Persistent saved projects |
-| Merge paths | Kerf | SVG download | |
-| Remove overlaps | Microjoints | | |
+| Area | Required scope |
+|---|---|
+| **Core** | Upload, validate, close gaps, merge paths, remove overlaps |
+| **Manufacturing** | Operation colors, nesting, common-line cutting, kerf and microjoints |
+| **Output** | Preview, lengths, time estimate and SVG download |
+| **Accounts** | Registration, login and persistent saved projects |
 
 ---
 
-## Main user journeys and requirements
+<!-- @slide Main user journeys -->
+# Main user journeys and requirements
 
-### From drawing to optimized SVG
+## From drawing to optimized SVG
 
 ```mermaid
 flowchart LR
     A["Upload"] --> B["Configure"] --> C["Inspect"] --> D["Save"]
 ```
 
-- Upload → validate → compare original and working preview.
-- Assign cut/engrave operations; configure tolerance and cleanup.
-- Apply manufacturing options; inspect warnings and statistics.
-- Download SVG; sign in to save or reopen a project.
+1. Upload → validate → compare original and working preview.
+2. Assign cut/engrave operations; configure tolerance and cleanup.
+3. Apply manufacturing options; inspect warnings and statistics.
+4. Download SVG; sign in to save or reopen a project.
 
 ---
 
-## Acceptance criteria
+<!-- @slide Acceptance criteria -->
+# Acceptance criteria
 
 | Area | Criterion |
-| --- | --- |
-| ✅ **Joining** | Endpoints within tolerance join only when unambiguous. |
-| ✅ **Overlaps** | Confirmed duplicate sections appear once; crossings remain intact. |
-| ✅ **Manufacturing** | Nested parts fit the sheet; tabs and kerf use physical dimensions. |
-| ✅ **Export** | Export preserves scale and operation colors; saved projects reload. |
+|---|---|
+| **Joining** | Endpoints within tolerance join only when unambiguous. |
+| **Overlaps** | Confirmed duplicate sections appear once; crossings remain intact. |
+| **Manufacturing** | Nested parts fit the sheet; tabs and kerf use physical dimensions. |
+| **Export** | Export preserves scale and operation colors; saved projects reload. |
 
 ---
 
-## Initial technical proposal
+<!-- @slide Initial technical proposal -->
+# Initial technical proposal
 
-### System architecture
+## System architecture
 
 ```mermaid
 flowchart LR
@@ -83,7 +92,8 @@ flowchart LR
 
 ---
 
-## SVG input and geometric cleanup
+<!-- @slide SVG input and cleanup -->
+# SVG input and geometric cleanup
 
 ```mermaid
 flowchart LR
@@ -97,7 +107,8 @@ flowchart LR
 
 ---
 
-## Hybrid overlap detection
+<!-- @slide Hybrid overlap detection -->
+# Hybrid overlap detection
 
 ```mermaid
 flowchart LR
@@ -111,7 +122,8 @@ flowchart LR
 
 ---
 
-## Nesting and common-line cutting
+<!-- @slide Nesting and common-line cutting -->
+# Nesting and common-line cutting
 
 ```text
 +-----+-----+   +----+
@@ -129,7 +141,8 @@ flowchart LR
 
 ---
 
-## Kerf compensation and microjoints
+<!-- @slide Kerf compensation and microjoints -->
+# Kerf compensation and microjoints
 
 ```text
 . . . . . . . . . .  outward
@@ -139,16 +152,15 @@ flowchart LR
 . . . . . . . . . .
 ```
 
-| Feature | Rule |
-| --- | --- |
-| **Kerf** | Compensate for material removed by the beam |
-| **Offset** | Clipper2-compatible library; validate curve approximation |
-| **Contours** | Outer offset outward; holes inward by half kerf |
-| **Tabs** | Manual: split outer cut path and omit a short interval |
+- Kerf: compensate for material removed by the beam.
+- Clipper2-compatible offset library; validate curve approximation.
+- Outer contours offset outward; holes inward by half kerf.
+- Manual tabs: split outer cut path and omit a short interval.
 
 ---
 
-## Output and manufacturing statistics
+<!-- @slide Output and manufacturing statistics -->
+# Output and manufacturing statistics
 
 ```mermaid
 flowchart LR
@@ -163,7 +175,8 @@ flowchart LR
 
 ---
 
-## Accounts, persistence and security
+<!-- @slide Accounts, persistence and security -->
+# Accounts, persistence and security
 
 ```mermaid
 flowchart LR
@@ -172,15 +185,16 @@ flowchart LR
 
 - **Better Auth:** email/password registration and sessions.
 - **Prisma + PostgreSQL:** users, projects, SVG text and settings.
-- **Owner-only** save, reopen, rename and delete.
+- Owner-only save, reopen, rename and delete.
 - Validate inputs; keep secrets and private files out of Git.
 
 ---
 
-## Technology choices and packaging
+<!-- @slide Technology choices and packaging -->
+# Technology choices and packaging
 
 | Area | Choice |
-| --- | --- |
+|---|---|
 | **Framework** | SvelteKit required; TypeScript preferred over plain JavaScript |
 | **Geometry / preview** | Paper.js over Maker.js initially; native SVG over Canvas for preview |
 | **Runtime** | Node.js + npm for web build and server; Electrobun + Bun for desktop |
@@ -188,32 +202,47 @@ flowchart LR
 
 ---
 
-## Semester-2 implementation plan
+<!-- @slide Semester 2: weeks 1–8 -->
+# Semester-2 implementation plan
 
-### 14-week implementation roadmap
+## 14-week implementation roadmap
 
-```mermaid
-flowchart LR
-    A["Wk 1–2"] --> B["Wk 3–5"] --> C["Wk 6–8"] --> D["Wk 9–11"] --> E["Wk 12–14"]
-```
-
-- **Weeks 1–2:** setup, SVG fixtures, Paper.js and packaging prototypes.
-- **Weeks 3–5:** cleanup, hybrid overlap detection, preview and export.
-- **Weeks 6–8:** nesting, common-line cutting, kerf and tabs.
-- **Weeks 9–11:** accounts, persistence, statistics and integration.
-- **Weeks 12–14:** testing, desktop packaging, documentation and demo.
+| Weeks | Work |
+|---|---|
+| **1–2** | Setup, SVG fixtures, Paper.js and packaging prototypes. |
+| **3–5** | Cleanup, hybrid overlap detection, preview and export. |
+| **6–8** | Nesting, common-line cutting, kerf and tabs. |
 
 ---
 
-## Open risks and next steps
+<!-- @slide Semester 2: weeks 9–14 -->
+# Semester-2 implementation plan
 
-### Validation and risk mitigation
+| Weeks | Work |
+|---|---|
+| **9–11** | Accounts, persistence, statistics and integration. |
+| **12–14** | Testing, desktop packaging, documentation and demo. |
+
+---
+
+<!-- @slide Open risks -->
+# Open risks and next steps
+
+## Validation and risk mitigation
 
 | Risk | Mitigation |
-| --- | --- |
-| **Geometry:** ambiguous curves, units, tolerance | Fixtures and warnings |
-| **Performance** | Candidate filtering, benchmarks; Web Workers if needed |
-| **Manufacturing** | Test scale, colors and feature interactions in external software |
-| **Security** | Sanitize SVGs, enforce ownership and protect secrets |
+|---|---|
+| **Geometry:** ambiguous curves, units and tolerance | Fixtures and warnings. |
+| **Performance** | Candidate filtering, benchmarks; Web Workers if needed. |
+| **Manufacturing** | Test scale, colors and feature interactions in external software. |
+
+---
+
+<!-- @slide Risks and next steps -->
+# Risks and next steps
+
+| Risk | Mitigation |
+|---|---|
+| **Security** | Sanitize SVGs, enforce ownership and protect secrets. |
 
 **Next:** prototype overlap detection, kerf library and Electrobun integration.
