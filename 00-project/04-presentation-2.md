@@ -18,7 +18,7 @@ project_outline: "[[00-project/01-project-outline]]"
 
 ```mermaid
 flowchart LR
-    A["<b>Raw SVG</b><br/>gaps<br/>duplicate cuts<br/>fragmented paths"] --> B["<b>Optimizer</b><br/>close gaps<br/>merge paths<br/>remove overlaps"] --> C["<b>Output</b><br/>optimized SVG<br/>preview<br/>operation lengths<br/>estimated time"]
+    A["Raw SVG"] --> B["Optimizer"] --> C["Optimized SVG"]
 ```
 
 - **Problem:** SVG drawings may contain gaps, duplicate cuts and fragmented paths.
@@ -45,7 +45,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    A["1. Upload<br/>validate<br/>compare original and working preview"] --> B["2. Configure<br/>assign cut/engrave<br/>tolerance and cleanup"] --> C["3. Inspect<br/>manufacturing options<br/>warnings and statistics"] --> D["4. Save<br/>download SVG<br/>sign in to save or reopen"]
+    A["Upload"] --> B["Configure"] --> C["Inspect"] --> D["Save"]
 ```
 
 - Upload → validate → compare original and working preview.
@@ -71,17 +71,9 @@ flowchart LR
 ### System architecture
 
 ```mermaid
-flowchart TB
-    subgraph Browser
-        direction LR
-        UI["SvelteKit UI"] --> VAL["SVG validation"] --> GEO["Paper.js + TypeScript geometry"] --> CAN["Canvas overlap candidates"] --> VER["Geometric verification"] --> OUT["SVG preview / export"]
-    end
-    subgraph Server
-        direction LR
-        SK["SvelteKit server"] --> AUTH["Better Auth + Prisma"] --> DB[("PostgreSQL")]
-    end
-    Browser <--> Server
-    DESK["Electrobun + Bun<br/>(planned desktop wrapper, shared web UI)"] -.-> Browser
+flowchart LR
+    B["Browser UI"] --> S["SvelteKit server"] --> D[("PostgreSQL")]
+    E["Electrobun + Bun"] -.-> B
 ```
 
 - Browser: SvelteKit UI → SVG validation → Paper.js + TypeScript geometry.
@@ -95,7 +87,7 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-    A["<b>DOMParser</b><br/>validate XML<br/>normalize units and transforms"] --> B["<b>Paper.js</b><br/>paths, curves,<br/>endpoints and lengths"] --> C["<b>TypeScript</b><br/>tolerance-based matching<br/>orientation-aware joining"] --> D["<b>Safeguards</b><br/>reject unsafe SVG content<br/>retain original, warn on ambiguity"]
+    A["DOMParser"] --> B["Paper.js"] --> C["TypeScript"] --> D["Safeguards"]
 ```
 
 - **DOMParser:** validate XML; normalize units and transforms.
@@ -107,14 +99,9 @@ flowchart LR
 
 ## Hybrid overlap detection
 
-| Rendering (black, 30% opacity per path) | Effective opacity | Meaning |
-| --- | --- | --- |
-| One stroke | 30% | Normal geometry |
-| Two coincident strokes | 51% | **Candidate** duplicate |
-
 ```mermaid
 flowchart LR
-    A["Render each path<br/>on hidden Canvas"] --> B["Dark regions<br/>= candidates<br/>(not proof)"] --> C["Verify coincident<br/>intervals"] --> D["Split and remove only<br/>redundant sections"]
+    A["Render"] --> B["Candidates"] --> C["Verify"] --> D["Remove"]
 ```
 
 - Render individual paths in black at 30% opacity on a hidden Canvas.
@@ -165,14 +152,13 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    A["Native SVG<br/>side-by-side previews<br/>zoom and pan"] --> B["Operation colors<br/>black cut, red engrave<br/>(configurable)"] --> C["Paper.js<br/>final length per operation (mm)"] --> D["XMLSerializer<br/>export controlled SVG geometry"]
+    A["Preview"] --> B["Colors"] --> C["Lengths"] --> D["Export"]
 ```
-
-> **Estimated time = cut length / cut speed + engrave length / engrave speed**
 
 - Native SVG: side-by-side previews, zoom and pan.
 - Configurable operation colors: black cut, red engrave by default.
 - Paper.js: final path length per operation in mm.
+- Estimated time = cut length / cut speed + engrave length / engrave speed.
 - XMLSerializer: export controlled SVG geometry.
 
 ---
@@ -181,7 +167,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    U["User"] --> A["Better Auth<br/>email/password + sessions"] --> P["Prisma"] --> D[("PostgreSQL<br/>users, projects,<br/>SVG text, settings")]
+    U["User"] --> A["Better Auth"] --> P["Prisma"] --> D[("PostgreSQL")]
 ```
 
 - **Better Auth:** email/password registration and sessions.
@@ -208,8 +194,14 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    W1["<b>Weeks 1–2</b><br/>setup, SVG fixtures,<br/>Paper.js and packaging prototypes"] --> W2["<b>Weeks 3–5</b><br/>cleanup, hybrid overlap detection,<br/>preview and export"] --> W3["<b>Weeks 6–8</b><br/>nesting, common-line cutting,<br/>kerf and tabs"] --> W4["<b>Weeks 9–11</b><br/>accounts, persistence,<br/>statistics and integration"] --> W5["<b>Weeks 12–14</b><br/>testing, desktop packaging,<br/>documentation and demo"]
+    A["Wk 1–2"] --> B["Wk 3–5"] --> C["Wk 6–8"] --> D["Wk 9–11"] --> E["Wk 12–14"]
 ```
+
+- **Weeks 1–2:** setup, SVG fixtures, Paper.js and packaging prototypes.
+- **Weeks 3–5:** cleanup, hybrid overlap detection, preview and export.
+- **Weeks 6–8:** nesting, common-line cutting, kerf and tabs.
+- **Weeks 9–11:** accounts, persistence, statistics and integration.
+- **Weeks 12–14:** testing, desktop packaging, documentation and demo.
 
 ---
 
